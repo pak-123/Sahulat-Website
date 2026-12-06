@@ -1,0 +1,654 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Sahulat Design System Tokens (FemHack 2026 MWAD-B)
+   Light & Dark Mode — Official Sahulat Palette with Contrast Safety
+   ========================================================================== */
+:root {
+  --sahulat-green: #1E7A3E;
+  --sahulat-green-hover: #176130;
+  --fresh-green: #2E9B4F;
+  --sahulat-blue: #1D5FA8;
+  --sahulat-blue-hover: #164C87;
+  --sahulat-blue-text: #1D5FA8;
+  --sahulat-ink: #0F2A4A;
+  --mint-surface: #F3F8F4;
+  --sahulat-white: #FFFFFF;
+  --card-surface: #FFFFFF;
+  --info-surface: #EDF4FC;
+  --info-border: #C8DDF5;
+  --body-text: #2B3644;
+  --muted-text: #5B6B7C;
+  --border-subtle: #DCE8DF;
+  --border-strong: #C3D8C8;
+}
+
+.dark {
+  --sahulat-green: #2E9B4F;
+  --sahulat-green-hover: #258442;
+  --fresh-green: #4ADE80;
+  --sahulat-blue: #1D5FA8;
+  --sahulat-blue-hover: #2672C7;
+  --sahulat-blue-text: #6EB1F7;
+  --sahulat-ink: #F1F6FA;
+  --mint-surface: #0F202D;
+  --sahulat-white: #0A1520;
+  --card-surface: #132736;
+  --info-surface: #122A42;
+  --info-border: #28517A;
+  --body-text: #CBD8E4;
+  --muted-text: #94A8BC;
+  --border-subtle: #203A4B;
+  --border-strong: #2E5269;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--sahulat-white);
+    color: var(--body-text);
+    font-family: "Plus Jakarta Sans", "Noto Naskh Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--sahulat-white);
+    color: var(--body-text);
+    font-weight: 400;
+    line-height: 1.65;
+    overflow-x: clip;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--sahulat-ink);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4 {
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+
+  h3, h4 {
+    font-weight: 700;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--sahulat-blue-text);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   Hero Image Motion (Smooth entrance + gentle floating motion)
+   ========================================================================== */
+@keyframes sahulatHeroEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sahulatHeroFloat {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 14px 32px -12px rgba(30, 122, 62, 0.22), 0 8px 20px -10px rgba(29, 95, 168, 0.16);
+  }
+  50% {
+    transform: translateY(-7px);
+    box-shadow: 0 22px 40px -12px rgba(29, 95, 168, 0.28), 0 12px 24px -10px rgba(30, 122, 62, 0.22);
+  }
+}
+
+.hero-image-stage {
+  animation:
+    sahulatHeroEnter 0.75s cubic-bezier(0.16, 1, 0.3, 1) both,
+    sahulatHeroFloat 5.5s ease-in-out 0.8s infinite;
+  will-change: transform;
+}
+
+.hero-image-animated {
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-image-stage:hover .hero-image-animated {
+  transform: scale(1.035);
+}
+
+.brand-wordmark {
+  font-family: "Plus Jakarta Sans", "Inter", "Noto Naskh Arabic", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+[dir="rtl"] .brand-wordmark {
+  font-family: "Noto Naskh Arabic", "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* ==========================================================================
+   Layout & Structural Helpers (8px spacing rhythm, 8-12px radius)
+   ========================================================================== */
+.sahulat-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .sahulat-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sahulat-container {
+    padding-inline: 2rem;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Navigation & Mobile CSS-Only Details Menu
+   ========================================================================== */
+.nav-link {
+  color: var(--body-text);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-block: 0.5rem;
+  border-bottom: 2px solid transparent;
+  transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover {
+  color: var(--fresh-green);
+  border-bottom-color: rgba(46, 155, 79, 0.45);
+}
+
+.nav-link-active {
+  color: var(--sahulat-green);
+  font-weight: 600;
+  border-bottom-color: var(--sahulat-green);
+}
+
+.dark .nav-link-active {
+  color: #4ADE80;
+  border-bottom-color: #4ADE80;
+}
+
+.mobile-menu summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-menu[open] .menu-icon-open {
+  display: none;
+}
+
+.mobile-menu:not([open]) .menu-icon-close {
+  display: none;
+}
+
+/* Utility Toggle Buttons (Theme & Language) */
+.utility-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--card-surface);
+  color: var(--sahulat-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.utility-btn:hover {
+  background-color: var(--mint-surface);
+  border-color: var(--sahulat-green);
+}
+
+.dark .icon-sun {
+  display: inline-block;
+}
+
+.dark .icon-moon {
+  display: none;
+}
+
+html:not(.dark) .icon-sun {
+  display: none;
+}
+
+html:not(.dark) .icon-moon {
+  display: inline-block;
+}
+
+/* ==========================================================================
+   Buttons (Consistent dimensions, 500-600 weight, 8-12px radius)
+   ========================================================================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: #1E7A3E;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary:hover {
+  background-color: #176130;
+  transform: translateY(-1px);
+}
+
+.dark .btn-primary {
+  background-color: #2E9B4F;
+  color: #FFFFFF;
+}
+
+.dark .btn-primary:hover {
+  background-color: #258442;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: #1D5FA8;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-secondary:hover {
+  background-color: #164C87;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--card-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--sahulat-ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-outline:hover {
+  border-color: var(--sahulat-green);
+  background-color: var(--mint-surface);
+  color: var(--sahulat-green);
+}
+
+.dark .btn-outline:hover {
+  color: #4ADE80;
+}
+
+/* ==========================================================================
+   Surfaces, Borders & Icon Badges (Single elevation, crisp hairline borders)
+   ========================================================================== */
+.surface-card {
+  background-color: var(--card-surface);
+  border: 1px solid #D4E4D9;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 10px -2px rgba(15, 42, 74, 0.05);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 180ms ease;
+}
+
+.dark .surface-card {
+  border-color: var(--border-subtle);
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.3);
+}
+
+.surface-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(30, 122, 62, 0.45);
+  box-shadow: 0 14px 28px -10px rgba(15, 42, 74, 0.14);
+}
+
+.mint-panel {
+  background-color: var(--mint-surface);
+  border: 1px solid #D4E4D9;
+  border-radius: 0.75rem;
+}
+
+.dark .mint-panel {
+  border-color: var(--border-subtle);
+}
+
+.icon-badge-green {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.625rem;
+  background-color: rgba(30, 122, 62, 0.1);
+  color: #1E7A3E;
+  flex-shrink: 0;
+}
+
+.dark .icon-badge-green {
+  background-color: rgba(74, 222, 128, 0.14);
+  color: #4ADE80;
+}
+
+.icon-badge-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.625rem;
+  background-color: rgba(29, 95, 168, 0.1);
+  color: #1D5FA8;
+  flex-shrink: 0;
+}
+
+.dark .icon-badge-blue {
+  background-color: rgba(110, 177, 247, 0.14);
+  color: #6EB1F7;
+}
+
+.service-row-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.625rem;
+  margin-inline: -0.625rem;
+  border-radius: 0.5rem;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.service-row-link:hover {
+  background-color: var(--mint-surface);
+}
+
+/* ==========================================================================
+   CSS-Only Category Filtering on providers.html
+   ========================================================================== */
+.filter-radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.filter-tab-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--body-text);
+  background-color: var(--card-surface);
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.filter-tab-label:hover {
+  border-color: var(--sahulat-green);
+  color: var(--sahulat-green);
+}
+
+#filter-all:checked ~ .filter-controls label[for="filter-all"],
+#filter-home:checked ~ .filter-controls label[for="filter-home"],
+#filter-health:checked ~ .filter-controls label[for="filter-health"],
+#filter-bills:checked ~ .filter-controls label[for="filter-bills"],
+#filter-education:checked ~ .filter-controls label[for="filter-education"] {
+  background-color: #1E7A3E;
+  border-color: #1E7A3E;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.dark #filter-all:checked ~ .filter-controls label[for="filter-all"],
+.dark #filter-home:checked ~ .filter-controls label[for="filter-home"],
+.dark #filter-health:checked ~ .filter-controls label[for="filter-health"],
+.dark #filter-bills:checked ~ .filter-controls label[for="filter-bills"],
+.dark #filter-education:checked ~ .filter-controls label[for="filter-education"] {
+  background-color: #2E9B4F;
+  border-color: #2E9B4F;
+  color: #FFFFFF;
+}
+
+#filter-home:checked ~ .provider-grid .provider-card:not([data-category="home-services"]),
+#filter-health:checked ~ .provider-grid .provider-card:not([data-category="health"]),
+#filter-bills:checked ~ .provider-grid .provider-card:not([data-category="bills-topups"]),
+#filter-education:checked ~ .provider-grid .provider-card:not([data-category="education"]) {
+  display: none;
+}
+
+/* ==========================================================================
+   Form Controls & HTML5/CSS3 Validation States
+   ========================================================================== */
+.sahulat-input {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--card-surface);
+  color: var(--sahulat-ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.sahulat-input::placeholder {
+  color: var(--muted-text);
+}
+
+.sahulat-input:focus {
+  outline: none;
+  border-color: var(--sahulat-blue-text);
+  box-shadow: 0 0 0 3px rgba(29, 95, 168, 0.2);
+}
+
+.sahulat-input:user-invalid {
+  border-color: #DC2626;
+  background-color: #FEF2F2;
+}
+
+.dark .sahulat-input:user-invalid {
+  border-color: #F87171;
+  background-color: #2D1518;
+}
+
+.sahulat-input:user-valid {
+  border-color: #2E9B4F;
+  background-color: #F8FCF9;
+}
+
+.dark .sahulat-input:user-valid {
+  border-color: #4ADE80;
+  background-color: #102A1D;
+}
+
+.validation-msg-error {
+  display: none;
+  font-size: 0.8125rem;
+  color: #B91C1C;
+  margin-top: 0.375rem;
+}
+
+.dark .validation-msg-error {
+  color: #FCA5A5;
+}
+
+.validation-msg-success {
+  display: none;
+  font-size: 0.8125rem;
+  color: #1E7A3E;
+  margin-top: 0.375rem;
+}
+
+.dark .validation-msg-success {
+  color: #6EE7B7;
+}
+
+.sahulat-input:user-invalid ~ .validation-msg-error {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.sahulat-input:user-valid ~ .validation-msg-success {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* ==========================================================================
+   Status Badges (Pair text + icon + Sahulat palette colors, light & dark safe)
+   ========================================================================== */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.status-pending {
+  background-color: #EDF4FC;
+  color: #1D5FA8;
+  border: 1px solid #C8DDF5;
+}
+
+.dark .status-pending {
+  background-color: #15314F;
+  color: #93C5FD;
+  border-color: #28517A;
+}
+
+.status-confirmed {
+  background-color: #F3F8F4;
+  color: #1E7A3E;
+  border: 1px solid #C3E0CC;
+}
+
+.dark .status-confirmed {
+  background-color: #133122;
+  color: #6EE7B7;
+  border-color: #245B3F;
+}
+
+.status-completed {
+  background-color: #E8F7EE;
+  color: #166534;
+  border: 1px solid #B6E3C6;
+}
+
+.dark .status-completed {
+  background-color: #123624;
+  color: #86EFAC;
+  border-color: #266946;
+}
+
+.status-cancelled {
+  background-color: #F4F6F8;
+  color: #475569;
+  border: 1px solid #DCE2E8;
+}
+
+.dark .status-cancelled {
+  background-color: #1D2C3A;
+  color: #CBD5E1;
+  border-color: #33485C;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

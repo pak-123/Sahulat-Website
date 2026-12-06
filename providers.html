@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore Service Providers — Sahulat</title>
+    <meta
+      name="description"
+      content="Browse verified home service providers, doctors, utility bill specialists, and tutors by category, service, and Karachi area on Sahulat."
+    />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("sahulat_theme") === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+          if (localStorage.getItem("sahulat_lang") === "ur") {
+            document.documentElement.lang = "ur";
+            document.documentElement.dir = "rtl";
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script defer src="/js/sahulat-preferences.js"></script>
+    <script defer src="/js/sahulat-app.js"></script>
+  </head>
+  <body class="bg-white dark:bg-[#0A1520] text-[#2B3644] dark:text-[#CBD8E4]">
+    <!-- Global Navigation Header -->
+    <header class="bg-white dark:bg-[#0A1520] border-b border-[#DCE8DF] dark:border-[#203A4B]">
+      <div class="sahulat-container flex items-center justify-between gap-4 lg:gap-8 h-16 md:h-20">
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-2.5 text-[#0F2A4A] dark:text-[#F1F6FA] text-2xl whitespace-nowrap shrink-0"
+          aria-label="Sahulat Home"
+        >
+          <svg width="36" height="24" viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="#1E7A3E" />
+            <circle cx="24" cy="12" r="10" fill="#1D5FA8" fill-opacity="0.9" />
+          </svg>
+          <span class="brand-wordmark" data-i18n="brand.name">Sahulat</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6" aria-label="Main navigation">
+          <a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
+          <a href="providers.html" class="nav-link nav-link-active" aria-current="page" data-i18n="nav.explore">
+            Explore Services
+          </a>
+          <a href="my-bookings.html" class="nav-link" data-i18n="nav.bookings">My Bookings</a>
+          <a href="index.html#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <button type="button" data-lang-toggle aria-pressed="false" aria-label="Switch between English and Urdu" class="utility-btn">
+            <span data-lang-label>اردو</span>
+          </button>
+
+          <button type="button" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode" class="utility-btn">
+            <svg class="icon-moon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg class="icon-sun w-4 h-4 text-[#FBBF24]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <span class="hidden sm:inline" data-theme-label>Dark</span>
+          </button>
+
+          <a href="booking.html" class="hidden sm:inline-flex btn-primary text-sm" data-i18n="nav.bookCta">
+            Book a Service
+          </a>
+
+          <details class="mobile-menu relative md:hidden">
+            <summary
+              class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#C3D8C8] dark:border-[#2E5269] text-[#0F2A4A] dark:text-[#F1F6FA] hover:bg-[#F3F8F4] dark:hover:bg-[#0F202D]"
+              aria-label="Toggle navigation menu"
+            >
+              <svg class="menu-icon-open w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" />
+              </svg>
+              <svg class="menu-icon-close w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="6" y1="6" x2="18" y2="18" /><line x1="6" y1="18" x2="18" y2="6" />
+              </svg>
+            </summary>
+
+            <nav class="absolute end-0 top-13 z-30 w-64 rounded-xl bg-white dark:bg-[#132736] border border-[#DCE8DF] dark:border-[#203A4B] shadow-lg p-4 flex flex-col gap-1" aria-label="Mobile navigation">
+              <a href="index.html" class="px-3 py-2.5 rounded-lg text-[#2B3644] dark:text-[#CBD8E4] hover:bg-[#F3F8F4] dark:hover:bg-[#0F202D] hover:text-[#1E7A3E] font-medium text-sm" data-i18n="nav.home">Home</a>
+              <a href="providers.html" class="px-3 py-2.5 rounded-lg bg-[#F3F8F4] dark:bg-[#0F202D] text-[#1E7A3E] dark:text-[#4ADE80] font-semibold text-sm" data-i18n="nav.explore">Explore Services</a>
+              <a href="my-bookings.html" class="px-3 py-2.5 rounded-lg text-[#2B3644] dark:text-[#CBD8E4] hover:bg-[#F3F8F4] dark:hover:bg-[#0F202D] hover:text-[#1E7A3E] font-medium text-sm" data-i18n="nav.bookings">My Bookings</a>
+              <a href="index.html#contact" class="px-3 py-2.5 rounded-lg text-[#2B3644] dark:text-[#CBD8E4] hover:bg-[#F3F8F4] dark:hover:bg-[#0F202D] hover:text-[#1E7A3E] font-medium text-sm" data-i18n="nav.contact">Contact</a>
+              <div class="pt-2 mt-2 border-t border-[#DCE8DF] dark:border-[#203A4B]">
+                <a href="booking.html" class="btn-primary w-full text-sm" data-i18n="nav.bookCta">Book a Service</a>
+              </div>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Page Banner -->
+      <section class="bg-[#F3F8F4] dark:bg-[#0F202D] border-b border-[#DCE8DF] dark:border-[#203A4B] py-10 sm:py-12">
+        <div class="sahulat-container flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <p class="text-sm font-semibold text-[#1E7A3E] dark:text-[#4ADE80] mb-2" data-i18n="prov.kicker">Service Marketplace</p>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-[#1E7A3E] dark:text-[#4ADE80] mb-3" data-i18n="prov.title">
+              Explore Service Providers
+            </h1>
+            <p class="text-[#2B3644] dark:text-[#CBD8E4] text-base" data-i18n="prov.subtitle">
+              Browse Karachi professionals across all 17 Sahulat services. Filter by category, service, neighbourhood, or keyword.
+            </p>
+          </div>
+          <div id="provider-count-label" class="text-sm font-medium text-[#0F2A4A] dark:text-[#F1F6FA] tabular-nums shrink-0" data-i18n="prov.countLabel">
+            17 featured specialists · 180 Karachi providers
+          </div>
+        </div>
+      </section>
+
+      <!-- Provider Listing & Interactive Filter Controls -->
+      <section class="py-10 sm:py-14 bg-white dark:bg-[#0A1520]">
+        <div class="sahulat-container">
+          <input type="radio" name="provider-category" id="filter-all" class="filter-radio" checked />
+          <input type="radio" name="provider-category" id="filter-home" class="filter-radio" />
+          <input type="radio" name="provider-category" id="filter-health" class="filter-radio" />
+          <input type="radio" name="provider-category" id="filter-bills" class="filter-radio" />
+          <input type="radio" name="provider-category" id="filter-education" class="filter-radio" />
+
+          <!-- Filter Bar -->
+          <div class="filter-controls bg-[#F3F8F4] dark:bg-[#0F202D] border border-[#DCE8DF] dark:border-[#203A4B] rounded-xl p-4 sm:p-5 mb-8 space-y-4">
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-semibold text-[#0F2A4A] dark:text-[#F1F6FA]" data-i18n="prov.filterCatLabel">Filter by Category</span>
+              <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Category filters">
+                <label for="filter-all" class="filter-tab-label" data-i18n="prov.filterAll">All Services (17)</label>
+                <label for="filter-home" id="home-services" class="filter-tab-label" data-i18n="cat.home">Home Services</label>
+                <label for="filter-health" id="health" class="filter-tab-label" data-i18n="cat.health">Health</label>
+                <label for="filter-bills" id="bills-topups" class="filter-tab-label" data-i18n="cat.bills">Bills &amp; Top-ups</label>
+                <label for="filter-education" id="education" class="filter-tab-label" data-i18n="cat.education">Education</label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-[#DCE8DF] dark:border-[#203A4B]">
+              <div>
+                <label for="provider-search" class="block text-xs font-semibold text-[#0F2A4A] dark:text-[#F1F6FA] mb-1.5" data-i18n="prov.searchLabel">
+                  Search Specialist or Keyword
+                </label>
+                <input
+                  id="provider-search"
+                  type="search"
+                  placeholder="Name, service, or area..."
+                  data-i18n-placeholder="prov.searchPlaceholder"
+                  class="sahulat-input text-sm py-2 min-h-[2.5rem]"
+                />
+              </div>
+
+              <div>
+                <label for="service-filter" class="block text-xs font-semibold text-[#0F2A4A] dark:text-[#F1F6FA] mb-1.5" data-i18n="prov.serviceLabel">
+                  Filter by Service (All 17)
+                </label>
+                <select id="service-filter" name="service" class="sahulat-input text-sm py-2 min-h-[2.5rem]">
+                  <option value="all" data-i18n="prov.serviceAll">All 17 Services</option>
+                  <optgroup label="Home Services">
+                    <option value="S001">AC Repair</option>
+                    <option value="S002">Electrician</option>
+                    <option value="S003">Plumber</option>
+                    <option value="S004">Deep Cleaning</option>
+                    <option value="S005">Carpenter</option>
+                    <option value="S006">Pest Control</option>
+                  </optgroup>
+                  <optgroup label="Health">
+                    <option value="S007">GP Consultation</option>
+                    <option value="S008">Lab Test at Home</option>
+                    <option value="S009">Physiotherapy Session</option>
+                    <option value="S010">Dental Check-up</option>
+                  </optgroup>
+                  <optgroup label="Bills &amp; Top-ups">
+                    <option value="S011">Electricity Bill</option>
+                    <option value="S012">Mobile Top-up</option>
+                    <option value="S013">Internet Bill</option>
+                    <option value="S014">Gas Bill</option>
+                  </optgroup>
+                  <optgroup label="Education">
+                    <option value="S015">Home Tutor (Math)</option>
+                    <option value="S016">Quran Tutor</option>
+                    <option value="S017">Coding Class</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div>
+                <label for="area-filter" class="block text-xs font-semibold text-[#0F2A4A] dark:text-[#F1F6FA] mb-1.5" data-i18n="prov.areaLabel">
+                  Filter by Karachi Area
+                </label>
+                <select id="area-filter" name="area" class="sahulat-input text-sm py-2 min-h-[2.5rem]">
+                  <option value="all" data-i18n="prov.areaAll">All 12 Karachi Areas</option>
+                  <option value="Clifton">Clifton</option>
+                  <option value="DHA">DHA</option>
+                  <option value="FB Area">FB Area</option>
+                  <option value="Gulistan-e-Johar">Gulistan-e-Johar</option>
+                  <option value="Gulshan-e-Iqbal">Gulshan-e-Iqbal</option>
+                  <option value="Korangi">Korangi</option>
+                  <option value="Lyari">Lyari</option>
+                  <option value="Malir">Malir</option>
+                  <option value="Nazimabad">Nazimabad</option>
+                  <option value="North Nazimabad">North Nazimabad</option>
+                  <option value="PECHS">PECHS</option>
+                  <option value="Saddar">Saddar</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Provider Grid (Hydrated across all 180 providers by sahulat-app.js, pre-populated with all 17 services) -->
+          <div id="providers-grid" class="provider-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- 1. S003 Plumber · P0052 Asad Raza -->
+            <article class="provider-card surface-card surface-card-interactive overflow-hidden flex flex-col justify-between" data-category="home-services">
+              <div>
+                <div class="aspect-[4/3] bg-[#F3F8F4] dark:bg-[#0F202D] overflow-hidden border-b border-[#DCE8DF] dark:border-[#203A4B]">
+                  <img src="/src/assets/images/provider_plumber_unbranded_1796552344947.jpg" alt="Asad Raza, Verified Plumber" class="w-full h-full object-cover object-top" referrerPolicy="no-referrer" />
+                </div>
+                <div class="p-6">
+                  <div class="flex items-start justify-between gap-3 mb-2">
+                    <h2 class="text-lg font-semibold text-[#0F2A4A] dark:text-[#F1F6FA]">Asad Raza</h2>
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-[#2E9B4F] dark:text-[#4ADE80] shrink-0 mt-1">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" />
+                      </svg>
+                      <span data-i18n="prov.verified">Verified</span>
+                    </span>
+                  </div>
+                  <p class="text-sm font-medium text-[#1D5FA8] dark:text-[#6EB1F7] mb-3">Plumber · Home Services</p>
+                  <div class="space-y-1.5 text-sm text-[#2B3644] dark:text-[#CBD8E4]">
+                    <p><span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA]" data-i18n="prov.areasKey">Areas:</span> DHA, Saddar, North Nazimabad, PECHS, Gulistan-e-Johar</p>
+                    <p class="tabular-nums"><span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA]" data-i18n="prov.ratingKey">Rating:</span> ★ 4.26 · 14 yrs exp · PKR 700 – 2,800</p>
+                  </div>
+                </div>
+              </div>
+              <div class="px-6 pb-6 pt-2 flex items-center gap-2.5">
+                <a href="provider-profile.html?id=P0052" class="btn-outline flex-1 text-sm" data-i18n="prov.viewProfile">View Profile</a>
+                <a href="booking.html?provider=P0052&service=S003" class="btn-primary flex-1 text-sm" data-i18n="prof.bookNow">Book Now</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Empty Results State -->
+          <div id="providers-empty" class="hidden mint-panel p-10 text-center max-w-lg mx-auto mt-6">
+            <h2 class="text-xl font-bold text-[#0F2A4A] dark:text-[#F1F6FA] mb-2" data-i18n="prov.emptyTitle">No matching providers found</h2>
+            <p class="text-sm text-[#2B3644] dark:text-[#CBD8E4] mb-5" data-i18n="prov.emptyDesc">
+              Try clearing your search keyword or switching to all Karachi areas.
+            </p>
+            <button type="button" id="reset-filters-btn" class="btn-primary text-sm" data-i18n="prov.resetBtn">Reset Filters</button>
+          </div>
+
+          <!-- Show All 180 Providers Toggle -->
+          <div id="show-all-wrap" class="mt-10 text-center">
+            <button type="button" id="show-all-btn" class="btn-outline text-sm">
+              Browse All 180 Karachi Providers
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="bg-[#0F2A4A] dark:bg-[#071018] text-white py-14 border-t border-transparent dark:border-[#203A4B]">
+      <div class="sahulat-container">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+          <div class="lg:col-span-4 space-y-3">
+            <a href="index.html" class="inline-flex items-center gap-2.5 text-xl text-white">
+              <svg width="32" height="22" viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="#2E9B4F" />
+                <circle cx="24" cy="12" r="10" fill="#1D5FA8" fill-opacity="0.92" />
+              </svg>
+              <span class="brand-wordmark" data-i18n="brand.name">Sahulat</span>
+            </a>
+            <p class="text-sm text-white/80 leading-relaxed max-w-sm" data-i18n="footer.desc">
+              One app for everyday Karachi household services — home repairs, healthcare, utility
+              bills, and tutoring.
+            </p>
+            <p class="text-xs text-white/65 pt-1" data-i18n="footer.payments">
+              Accepted: Raast · JazzCash · Easypaisa · Card · Cash
+            </p>
+          </div>
+
+          <div class="lg:col-span-2">
+            <h3 class="text-sm font-semibold text-white mb-3.5" data-i18n="footer.catTitle">Services</h3>
+            <ul class="space-y-2.5 text-sm text-white/80">
+              <li><a href="providers.html?category=home-services" class="hover:text-white transition-colors" data-i18n="cat.home">Home Services</a></li>
+              <li><a href="providers.html?category=health" class="hover:text-white transition-colors" data-i18n="cat.health">Health</a></li>
+              <li><a href="providers.html?category=bills-topups" class="hover:text-white transition-colors" data-i18n="cat.bills">Bills &amp; Top-ups</a></li>
+              <li><a href="providers.html?category=education" class="hover:text-white transition-colors" data-i18n="cat.education">Education</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-3">
+            <h3 class="text-sm font-semibold text-white mb-3.5" data-i18n="footer.navTitle">Platform</h3>
+            <ul class="space-y-2.5 text-sm text-white/80">
+              <li><a href="index.html" class="hover:text-white transition-colors" data-i18n="nav.home">Home</a></li>
+              <li><a href="providers.html" class="hover:text-white transition-colors" data-i18n="nav.explore">Explore Services</a></li>
+              <li><a href="provider-profile.html?id=P0052" class="hover:text-white transition-colors" data-i18n="footer.navProfile">Featured Specialist</a></li>
+              <li><a href="booking.html" class="hover:text-white transition-colors" data-i18n="nav.bookCta">Book a Service</a></li>
+              <li><a href="my-bookings.html" class="hover:text-white transition-colors" data-i18n="nav.bookings">My Bookings</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-3">
+            <h3 class="text-sm font-semibold text-white mb-3.5" data-i18n="footer.citiesTitle">Karachi Support</h3>
+            <div class="text-sm text-white/80 leading-relaxed space-y-2">
+              <p data-i18n="footer.citiesBody">12 Karachi Areas · 17 Services</p>
+              <p data-i18n="footer.hours">Human Support: 9:00 AM – 9:00 PM</p>
+              <p class="tabular-nums" dir="ltr">+92 21 111-724-852</p>
+              <p>support@sahulat.pk</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/70">
+          <p data-i18n="footer.copy">© 2026 Sahulat. All rights reserved.</p>
+          <p data-i18n="footer.built">One App for Everyday Services · Karachi</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

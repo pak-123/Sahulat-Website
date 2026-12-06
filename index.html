@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sahulat — Everyday Services, Made Simple</title>
+    <meta
+      name="description"
+      content="Sahulat connects Karachi households with verified home services, healthcare visits, utility bill assistance, and private tutors."
+    />
+    <meta property="og:title" content="Sahulat — One App for Everyday Services" />
+    <meta
+      property="og:description"
+      content="Book verified electricians, plumbers, doctors, utility bill specialists, and home tutors across Karachi with transparent PKR pricing."
+    />
+    <meta property="og:type" content="website" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("sahulat_theme") === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+          if (localStorage.getItem("sahulat_lang") === "ur") {
+            document.documentElement.lang = "ur";
+            document.documentElement.dir = "rtl";
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script defer src="/js/sahulat-preferences.js"></script>
+  </head>
+  <body class="bg-white dark:bg-[#0A1520] text-[#2B3644] dark:text-[#CBD8E4]">
+    <!-- Global Navigation Header -->
+    <header class="bg-white dark:bg-[#0A1520] border-b border-[#D4E4D9] dark:border-[#203A4B]">
+      <div class="sahulat-container flex items-center justify-between gap-4 lg:gap-8 h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-2.5 text-[#0F2A4A] dark:text-[#F1F6FA] text-2xl whitespace-nowrap shrink-0"
+          aria-label="Sahulat Home"
+        >
+          <svg
+            width="36"
+            height="24"
+            viewBox="0 0 36 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" fill="#1E7A3E" />
+            <circle cx="24" cy="12" r="10" fill="#1D5FA8" fill-opacity="0.9" />
+          </svg>
+          <span class="brand-wordmark" data-i18n="brand.name">Sahulat</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6" aria-label="Main navigation">
+          <a href="index.html" class="nav-link nav-link-active" aria-current="page" data-i18n="nav.home">Home</a>
+          <a href="providers.html" class="nav-link" data-i18n="nav.explore">Explore Services</a>
+          <a href="my-bookings.html" class="nav-link" data-i18n="nav.bookings">My Bookings</a>
+          <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+        </nav>
+
+        <!-- Utility Toggles + CTA + Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <button
+            type="button"
+            data-lang-toggle
+            aria-pressed="false"
+            aria-label="Switch between English and Urdu"
+            class="utility-btn"
+          >
+            <span data-lang-label>اردو</span>
+          </button>
+
+          <button
+            type="button"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="Toggle dark mode"
+            class="utility-btn"
+          >
+            <svg class="icon-moon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg class="icon-sun w-4 h-4 text-[#FBBF24]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <span class="hidden sm:inline" data-theme-label>Dark</span>
+          </button>
+
+          <a href="booking.html" class="hidden sm:inline-flex btn-primary text-sm" data-i18n="nav.bookCta">
+            Book a Service
+          </a>
+
+          <details class="mobile-menu relative md:hidden">
+            <summary
+              class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#C3D8C8] dark:border-[#2E5269] text-[#0F2A4A] dark:text-[#F1F6FA] hover:bg-[#F3F8F4] dark:hover:bg-[#0F202D]"
+              aria-label="Toggle navigation menu"
+            >
+              <svg class="menu-icon-open w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" />
+              </svg>
+              <svg class="menu-icon-close w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="6" y1="6" x2="18" y2="18" /><line x1="6" y1="18" x2="18" y2="6" />
+              </svg>
+            </summary>
+
+            <nav
+              class="absolute end-0 top-13 z-30 w-64 rounded-xl bg-white dark:bg-[#132736] border border-[#D4E4D9] dark:border-[#203A4B] shadow-lg p-4 flex flex-col gap-1"
+              aria-label="Mobile navigation"
+            >
+              <a href="index.html" class="px-3 py-2.5 rounded-lg bg-[#F3F8F4] dark:bg-[#0F202D] text-[#1E7A3E] dark:text-[#4ADE80] font-semibold text-sm" data-i18n="nav.home">Home</a>
+              <a href="providers.html" class="px-3 py-2.5 rounded-lg text-[#2B3644] dark:text-[#CBD8E4] hover:bg-[#F3F8F4] dark:hover:bg-[#0F202D] hover:text-[#1E7A3E] font-medium text-sm" data-i18n="nav.explore">Explore Services</a>
+              <a href="my-bookings.html" class="px-3 py-2.5 rounded-lg text-[#2B3644] dark:text-[#CBD8E4] hover:bg-[#F3F8F4] dark:hover:bg-[#0F202D] hover:text-[#1E7A3E] font-medium text-sm" data-i18n="nav.bookings">My Bookings</a>
+              <a href="#contact" class="px-3 py-2.5 rounded-lg text-[#2B3644] dark:text-[#CBD8E4] hover:bg-[#F3F8F4] dark:hover:bg-[#0F202D] hover:text-[#1E7A3E] font-medium text-sm" data-i18n="nav.contact">Contact</a>
+              <div class="pt-2 mt-2 border-t border-[#D4E4D9] dark:border-[#203A4B]">
+                <a href="booking.html" class="btn-primary w-full text-sm" data-i18n="nav.bookCta">Book a Service</a>
+              </div>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="bg-[#F3F8F4] dark:bg-[#0F202D] border-b border-[#D4E4D9] dark:border-[#203A4B] py-14 sm:py-18 lg:py-22">
+        <div class="sahulat-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 flex flex-col justify-center">
+            <p class="text-sm font-bold text-[#1E7A3E] dark:text-[#4ADE80] mb-3" data-i18n="hero.kicker">
+              Karachi’s Everyday Household Services
+            </p>
+            <h1
+              class="font-extrabold leading-[1.06] tracking-tight mb-5"
+              style="font-size: clamp(2.5rem, 4.8vw, 3.85rem);"
+            >
+              <span class="text-[#1E7A3E] dark:text-[#4ADE80]" data-i18n="hero.titleGreen">Everyday Services,</span>
+              <span class="block text-[#1D5FA8] dark:text-[#6EB1F7]" data-i18n="hero.titleBlue">Made Simple.</span>
+            </h1>
+            <p class="text-base sm:text-lg text-[#2B3644] dark:text-[#CBD8E4] max-w-lg mb-7 leading-relaxed" data-i18n="hero.desc">
+              Book verified technicians, doctors, bill helpers, and tutors across Karachi with transparent PKR pricing.
+            </p>
+
+            <!-- Hero Search Form -->
+            <form
+              action="providers.html"
+              method="get"
+              class="bg-white dark:bg-[#132736] p-2 rounded-xl border border-[#C3D8C8] dark:border-[#2E5269] shadow-sm flex flex-col sm:flex-row gap-2 max-w-xl mb-4"
+              role="search"
+              aria-label="Search home services"
+            >
+              <label for="hero-search" class="sr-only">Search service or neighbourhood</label>
+              <div class="relative flex-1 flex items-center">
+                <svg
+                  class="w-5 h-5 text-[#1D5FA8] dark:text-[#6EB1F7] ms-3 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  id="hero-search"
+                  name="q"
+                  type="search"
+                  placeholder="Search AC repair, plumber, GP visit, or DHA..."
+                  data-i18n-placeholder="hero.searchPlaceholder"
+                  class="w-full px-3 py-2.5 text-sm sm:text-base text-[#0F2A4A] dark:text-[#F1F6FA] placeholder-[#6B7A8C] dark:placeholder-[#94A8BC] bg-transparent focus:outline-none"
+                />
+              </div>
+              <button type="submit" class="btn-primary text-sm sm:px-6" data-i18n="hero.searchBtn">Search</button>
+            </form>
+
+            <!-- Popular Quick Links -->
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs sm:text-sm text-[#5B6B7C] dark:text-[#94A8BC] mb-8">
+              <span class="font-semibold text-[#0F2A4A] dark:text-[#F1F6FA]" data-i18n="hero.popularLabel">Popular:</span>
+              <a href="providers.html?service=S001" class="hover:text-[#1E7A3E] dark:hover:text-[#4ADE80] transition-colors">AC Repair</a>
+              <span aria-hidden="true">·</span>
+              <a href="providers.html?service=S002" class="hover:text-[#1E7A3E] dark:hover:text-[#4ADE80] transition-colors">Electrician</a>
+              <span aria-hidden="true">·</span>
+              <a href="providers.html?service=S003" class="hover:text-[#1E7A3E] dark:hover:text-[#4ADE80] transition-colors">Plumber</a>
+              <span aria-hidden="true">·</span>
+              <a href="providers.html?service=S007" class="hover:text-[#1D5FA8] dark:hover:text-[#6EB1F7] transition-colors">GP Consultation</a>
+              <span aria-hidden="true">·</span>
+              <a href="providers.html?service=S015" class="hover:text-[#1D5FA8] dark:hover:text-[#6EB1F7] transition-colors">Home Tutor</a>
+            </div>
+
+            <!-- Primary CTA Row -->
+            <div class="flex flex-wrap items-center gap-3.5 mb-8">
+              <a href="providers.html" class="btn-primary text-sm sm:px-6" data-i18n="hero.exploreCta">Explore Services</a>
+              <a
+                href="provider-profile.html?id=P0052"
+                class="btn-outline text-sm"
+                data-i18n="hero.featuredLink"
+              >
+                View Featured Specialist
+              </a>
+            </div>
+
+            <!-- Trust Metrics Bar -->
+            <div class="pt-5 border-t border-[#D4E4D9] dark:border-[#203A4B] grid grid-cols-3 gap-6 max-w-md">
+              <div>
+                <p class="text-xl sm:text-2xl font-extrabold text-[#1E7A3E] dark:text-[#4ADE80] tabular-nums">180</p>
+                <p class="text-xs font-medium text-[#5B6B7C] dark:text-[#94A8BC]" data-i18n="hero.stat1">Verified Providers</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-extrabold text-[#1D5FA8] dark:text-[#6EB1F7] tabular-nums">17</p>
+                <p class="text-xs font-medium text-[#5B6B7C] dark:text-[#94A8BC]" data-i18n="hero.stat2">Everyday Services</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-extrabold text-[#1E7A3E] dark:text-[#4ADE80] tabular-nums">12</p>
+                <p class="text-xs font-medium text-[#5B6B7C] dark:text-[#94A8BC]" data-i18n="hero.stat3">Karachi Areas</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="hero-image-stage h-full min-h-[280px] sm:min-h-[380px] lg:min-h-[470px] rounded-xl overflow-hidden border-2 border-[#C3E0CC] dark:border-[#28517A] bg-[#E6F1E9] dark:bg-[#132736]">
+              <img
+                src="/src/assets/images/hero_home_services_1796547274013.jpg"
+                alt="Verified Sahulat technician servicing a residential split air conditioner in Karachi"
+                class="hero-image-animated w-full h-full object-cover"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mandatory 4 Service Categories Section + Clean 17-Service Directory -->
+      <section id="categories" class="bg-white dark:bg-[#0A1520] py-16 lg:py-22">
+        <div class="sahulat-container">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div class="max-w-2xl">
+              <p class="text-sm font-bold text-[#1D5FA8] dark:text-[#6EB1F7] mb-2" data-i18n="cats.kicker">Core Service Categories</p>
+              <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight mb-3">
+                <span class="text-[#1E7A3E] dark:text-[#4ADE80]" data-i18n="cats.titleGreen">Four Essential Categories</span>
+                <span class="text-[#1D5FA8] dark:text-[#6EB1F7]" data-i18n="cats.titleBlue">for Every Home</span>
+              </h2>
+              <p class="text-[#2B3644] dark:text-[#CBD8E4] text-base" data-i18n="cats.subtitle">
+                Pick a category to compare verified Karachi professionals and upfront PKR pricing.
+              </p>
+            </div>
+            <a href="providers.html" class="btn-outline text-sm self-start md:self-auto" data-i18n="cats.allBtn">
+              Browse All 17 Services
+            </a>
+          </div>
+
+          <!-- 4 Mandatory Category Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Category 1: Home Services -->
+            <a
+              href="providers.html?category=home-services"
+              class="surface-card surface-card-interactive p-6 flex flex-col justify-between group"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <div class="icon-badge-green">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-semibold text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">6 services</span>
+                </div>
+                <h3 class="text-lg font-bold text-[#1E7A3E] dark:text-[#4ADE80] mb-2" data-i18n="cat.home">Home Services</h3>
+                <p class="text-sm text-[#2B3644] dark:text-[#CBD8E4] leading-relaxed mb-5" data-i18n="cats.homeDesc">
+                  AC repair, electrical wiring, plumbing, deep cleaning, carpentry, and pest control.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-[#E6EFE9] dark:border-[#203A4B] flex items-center justify-between text-sm">
+                <span class="font-semibold text-[#1E7A3E] dark:text-[#4ADE80] group-hover:underline" data-i18n="cat.browse">View Providers</span>
+                <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">PKR 700+</span>
+              </div>
+            </a>
+
+            <!-- Category 2: Health -->
+            <a
+              href="providers.html?category=health"
+              class="surface-card surface-card-interactive p-6 flex flex-col justify-between group"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <div class="icon-badge-blue">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+                      <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+                      <circle cx="20" cy="10" r="2" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-semibold text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">4 services</span>
+                </div>
+                <h3 class="text-lg font-bold text-[#1D5FA8] dark:text-[#6EB1F7] mb-2" data-i18n="cat.health">Health</h3>
+                <p class="text-sm text-[#2B3644] dark:text-[#CBD8E4] leading-relaxed mb-5" data-i18n="cats.healthDesc">
+                  Doctor home consultations, diagnostic lab sampling, physiotherapy, and dental care.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-[#E6EFE9] dark:border-[#203A4B] flex items-center justify-between text-sm">
+                <span class="font-semibold text-[#1D5FA8] dark:text-[#6EB1F7] group-hover:underline" data-i18n="cat.browse">View Providers</span>
+                <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">PKR 1,000+</span>
+              </div>
+            </a>
+
+            <!-- Category 3: Bills & Top-ups -->
+            <a
+              href="providers.html?category=bills-topups"
+              class="surface-card surface-card-interactive p-6 flex flex-col justify-between group"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <div class="icon-badge-green">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="5" width="20" height="14" rx="2" />
+                      <line x1="2" y1="10" x2="22" y2="10" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-semibold text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">4 services</span>
+                </div>
+                <h3 class="text-lg font-bold text-[#1E7A3E] dark:text-[#4ADE80] mb-2" data-i18n="cat.bills">Bills &amp; Top-ups</h3>
+                <p class="text-sm text-[#2B3644] dark:text-[#CBD8E4] leading-relaxed mb-5" data-i18n="cats.billsDesc">
+                  Electricity, gas, broadband internet bill settlement, and mobile prepaid top-ups.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-[#E6EFE9] dark:border-[#203A4B] flex items-center justify-between text-sm">
+                <span class="font-semibold text-[#1E7A3E] dark:text-[#4ADE80] group-hover:underline" data-i18n="cat.browse">View Providers</span>
+                <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">PKR 100+</span>
+              </div>
+            </a>
+
+            <!-- Category 4: Education -->
+            <a
+              href="providers.html?category=education"
+              class="surface-card surface-card-interactive p-6 flex flex-col justify-between group"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <div class="icon-badge-blue">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-semibold text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">3 services</span>
+                </div>
+                <h3 class="text-lg font-bold text-[#1D5FA8] dark:text-[#6EB1F7] mb-2" data-i18n="cat.education">Education</h3>
+                <p class="text-sm text-[#2B3644] dark:text-[#CBD8E4] leading-relaxed mb-5" data-i18n="cats.eduDesc">
+                  Qualified home math tutors, Tajweed &amp; Quran instructors, and beginner coding mentors.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-[#E6EFE9] dark:border-[#203A4B] flex items-center justify-between text-sm">
+                <span class="font-semibold text-[#1D5FA8] dark:text-[#6EB1F7] group-hover:underline" data-i18n="cat.browse">View Providers</span>
+                <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">PKR 2,500+</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Complete 17-Service Rate Directory -->
+          <div class="mt-14 pt-12 border-t border-[#D4E4D9] dark:border-[#203A4B]">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-extrabold mb-1">
+                  <span class="text-[#1D5FA8] dark:text-[#6EB1F7]" data-i18n="cats.allTitleBlue">Complete 17-Service</span>
+                  <span class="text-[#1E7A3E] dark:text-[#4ADE80]" data-i18n="cats.allTitleGreen">PKR Directory</span>
+                </h3>
+                <p class="text-sm text-[#5B6B7C] dark:text-[#94A8BC]" data-i18n="cats.allSubtitle">
+                  Click any service to filter verified specialists serving your neighbourhood.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+              <!-- Home Services (6) -->
+              <div class="surface-card p-5">
+                <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#D4E4D9] dark:border-[#203A4B]">
+                  <span class="text-sm font-bold text-[#1E7A3E] dark:text-[#4ADE80]" data-i18n="cat.home">Home Services</span>
+                  <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">6 services</span>
+                </div>
+                <div class="space-y-1 text-sm">
+                  <a href="providers.html?service=S001" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1E7A3E]">AC Repair</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">2,500–6,000</span>
+                  </a>
+                  <a href="providers.html?service=S002" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1E7A3E]">Electrician</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">800–3,000</span>
+                  </a>
+                  <a href="providers.html?service=S003" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1E7A3E]">Plumber</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">700–2,800</span>
+                  </a>
+                  <a href="providers.html?service=S004" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1E7A3E]">Deep Cleaning</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">3,000–9,000</span>
+                  </a>
+                  <a href="providers.html?service=S005" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1E7A3E]">Carpenter</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">1,000–4,000</span>
+                  </a>
+                  <a href="providers.html?service=S006" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1E7A3E]">Pest Control</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">2,500–7,000</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Health (4) -->
+              <div class="surface-card p-5">
+                <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#D4E4D9] dark:border-[#203A4B]">
+                  <span class="text-sm font-bold text-[#1D5FA8] dark:text-[#6EB1F7]" data-i18n="cat.health">Health</span>
+                  <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">4 services</span>
+                </div>
+                <div class="space-y-1 text-sm">
+                  <a href="providers.html?service=S007" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1D5FA8]">GP Consultation</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">1,000–2,500</span>
+                  </a>
+                  <a href="providers.html?service=S008" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1D5FA8]">Lab Test at Home</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">1,500–6,000</span>
+                  </a>
+                  <a href="providers.html?service=S009" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1D5FA8]">Physiotherapy Session</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">2,000–4,500</span>
+                  </a>
+                  <a href="providers.html?service=S010" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1D5FA8]">Dental Check-up</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">1,500–4,000</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Bills & Top-ups (4) -->
+              <div class="surface-card p-5">
+                <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#D4E4D9] dark:border-[#203A4B]">
+                  <span class="text-sm font-bold text-[#1E7A3E] dark:text-[#4ADE80]" data-i18n="cat.bills">Bills &amp; Top-ups</span>
+                  <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">4 services</span>
+                </div>
+                <div class="space-y-1 text-sm">
+                  <a href="providers.html?service=S011" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1E7A3E]">Electricity Bill</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">2,000–25,000</span>
+                  </a>
+                  <a href="providers.html?service=S012" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1E7A3E]">Mobile Top-up</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">100–2,000</span>
+                  </a>
+                  <a href="providers.html?service=S013" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1E7A3E]">Internet Bill</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">2,500–6,000</span>
+                  </a>
+                  <a href="providers.html?service=S014" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1E7A3E]">Gas Bill</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">500–6,000</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Education (3) -->
+              <div class="surface-card p-5">
+                <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#D4E4D9] dark:border-[#203A4B]">
+                  <span class="text-sm font-bold text-[#1D5FA8] dark:text-[#6EB1F7]" data-i18n="cat.education">Education</span>
+                  <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">3 services</span>
+                </div>
+                <div class="space-y-1 text-sm">
+                  <a href="providers.html?service=S015" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1D5FA8]">Home Tutor (Math)</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">3,000–12,000</span>
+                  </a>
+                  <a href="providers.html?service=S016" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1D5FA8]">Quran Tutor</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">2,500–8,000</span>
+                  </a>
+                  <a href="providers.html?service=S017" class="service-row-link group">
+                    <span class="font-medium text-[#0F2A4A] dark:text-[#F1F6FA] group-hover:text-[#1D5FA8]">Coding Class</span>
+                    <span class="text-xs text-[#5B6B7C] dark:text-[#94A8BC] tabular-nums">4,000–15,000</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Choose Sahulat Section -->
+      <section id="why-sahulat" class="bg-[#F3F8F4] dark:bg-[#0F202D] border-y border-[#D4E4D9] dark:border-[#203A4B] py-16 lg:py-22">
+        <div class="sahulat-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-5">
+            <p class="text-sm font-bold text-[#1E7A3E] dark:text-[#4ADE80] mb-2" data-i18n="why.kicker">Why Households Trust Sahulat</p>
+            <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight mb-4">
+              <span class="text-[#1E7A3E] dark:text-[#4ADE80]" data-i18n="why.titleGreen">Verified Specialists,</span>
+              <span class="block text-[#1D5FA8] dark:text-[#6EB1F7]" data-i18n="why.titleBlue">Upfront PKR Pricing</span>
+            </h2>
+            <p class="text-[#2B3644] dark:text-[#CBD8E4] mb-6 leading-relaxed" data-i18n="why.desc">
+              Every listing shows verified identity checks, Karachi neighbourhood coverage, and transparent rates before booking.
+            </p>
+            <div class="rounded-xl overflow-hidden border border-[#C3D8C8] dark:border-[#203A4B] bg-white dark:bg-[#132736] shadow-sm aspect-[4/3]">
+              <img
+                src="/src/assets/images/service_electrician_karachi_1796552346155.jpg"
+                alt="Sahulat verified electrical specialist inspecting a residential distribution panel"
+                class="w-full h-full object-cover object-top"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <article class="surface-card p-6">
+              <div class="icon-badge-green mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <h3 class="text-base font-bold text-[#0F2A4A] dark:text-[#F1F6FA] mb-2" data-i18n="why.p1Title">
+                ID-Verified Safety
+              </h3>
+              <p class="text-sm text-[#2B3644] dark:text-[#CBD8E4] leading-relaxed" data-i18n="why.p1Desc">
+                Verified pros complete CNIC checks. Female specialists can also be requested where available.
+              </p>
+            </article>
+
+            <article class="surface-card p-6">
+              <div class="icon-badge-blue mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                  <line x1="7" y1="7" x2="7.01" y2="7" />
+                </svg>
+              </div>
+              <h3 class="text-base font-bold text-[#0F2A4A] dark:text-[#F1F6FA] mb-2" data-i18n="why.p2Title">
+                Confirmed Quotes Only
+              </h3>
+              <p class="text-sm text-[#2B3644] dark:text-[#CBD8E4] leading-relaxed" data-i18n="why.p2Desc">
+                Upfront PKR ranges are listed clearly and final estimates are approved before work starts.
+              </p>
+            </article>
+
+            <article class="surface-card p-6">
+              <div class="icon-badge-green mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <h3 class="text-base font-bold text-[#0F2A4A] dark:text-[#F1F6FA] mb-2" data-i18n="why.p3Title">
+                2-Hour Free Cancellation
+              </h3>
+              <p class="text-sm text-[#2B3644] dark:text-[#CBD8E4] leading-relaxed" data-i18n="why.p3Desc">
+                Book slots from 09:00 AM to 07:00 PM and reschedule free up to 2 hours beforehand.
+              </p>
+            </article>
+
+            <article class="surface-card p-6">
+              <div class="icon-badge-blue mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+                  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                </svg>
+              </div>
+              <h3 class="text-base font-bold text-[#0F2A4A] dark:text-[#F1F6FA] mb-2" data-i18n="why.p4Title">
+                Raast, Wallets &amp; Refund Protection
+              </h3>
+              <p class="text-sm text-[#2B3644] dark:text-[#CBD8E4] leading-relaxed" data-i18n="why.p4Desc">
+                Pay via Raast, JazzCash, Easypaisa, card, or cash—with a full refund on 60-minute no-shows.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section id="how-it-works" class="bg-white dark:bg-[#0A1520] py-16 lg:py-22">
+        <div class="sahulat-container">
+          <div class="max-w-2xl mb-10">
+            <p class="text-sm font-bold text-[#1D5FA8] dark:text-[#6EB1F7] mb-2" data-i18n="how.kicker">How It Works</p>
+            <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+              <span class="text-[#1D5FA8] dark:text-[#6EB1F7]" data-i18n="how.titleBlue">From Search to Visit</span>
+              <span class="text-[#1E7A3E] dark:text-[#4ADE80]" data-i18n="how.titleGreen">in Three Steps</span>
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="surface-card p-7">
+              <div class="flex items-center justify-between mb-6">
+                <div class="icon-badge-green">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                </div>
+                <span class="text-2xl font-extrabold text-[#1E7A3E]/30 dark:text-[#4ADE80]/30 tabular-nums">01</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F2A4A] dark:text-[#F1F6FA] mb-2" data-i18n="how.s1Title">Choose Service &amp; Area</h3>
+              <p class="text-sm text-[#2B3644] dark:text-[#CBD8E4] leading-relaxed" data-i18n="how.s1Desc">
+                Filter specialists across all 17 services serving your exact Karachi neighbourhood.
+              </p>
+            </article>
+
+            <article class="surface-card p-7">
+              <div class="flex items-center justify-between mb-6">
+                <div class="icon-badge-blue">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <polyline points="16 11 18 13 22 9" />
+                  </svg>
+                </div>
+                <span class="text-2xl font-extrabold text-[#1D5FA8]/30 dark:text-[#6EB1F7]/30 tabular-nums">02</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F2A4A] dark:text-[#F1F6FA] mb-2" data-i18n="how.s2Title">Check Profile &amp; PKR Rates</h3>
+              <p class="text-sm text-[#2B3644] dark:text-[#CBD8E4] leading-relaxed" data-i18n="how.s2Desc">
+                Compare experience, verification badges, ratings, and upfront fee ranges before booking.
+              </p>
+            </article>
+
+            <article class="surface-card p-7">
+              <div class="flex items-center justify-between mb-6">
+                <div class="icon-badge-green">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
+                    <path d="m9 16 2 2 4-4" />
+                  </svg>
+                </div>
+                <span class="text-2xl font-extrabold text-[#1E7A3E]/30 dark:text-[#4ADE80]/30 tabular-nums">03</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F2A4A] dark:text-[#F1F6FA] mb-2" data-i18n="how.s3Title">Book &amp; Track Live</h3>
+              <p class="text-sm text-[#2B3644] dark:text-[#CBD8E4] leading-relaxed" data-i18n="how.s3Desc">
+                Pick a convenient date and time slot, then manage all visits in My Bookings.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA & Contact Section -->
+      <section id="contact" class="bg-[#F3F8F4] dark:bg-[#0F202D] border-t border-[#D4E4D9] dark:border-[#203A4B] py-16">
+        <div class="sahulat-container">
+          <div class="surface-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-3">
+                <span class="text-[#1E7A3E] dark:text-[#4ADE80]" data-i18n="cta.titleGreen">Ready to Schedule</span>
+                <span class="text-[#1D5FA8] dark:text-[#6EB1F7]" data-i18n="cta.titleBlue">a Trusted Visit?</span>
+              </h2>
+              <p class="text-[#2B3644] dark:text-[#CBD8E4] mb-6 max-w-xl" data-i18n="cta.desc">
+                Browse verified local specialists or confirm a service appointment in under a minute.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <a href="booking.html" class="btn-primary sm:px-6" data-i18n="cta.bookBtn">Book a Service</a>
+                <a href="providers.html" class="btn-outline" data-i18n="cta.browseBtn">Browse Providers</a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 lg:border-s lg:border-[#D4E4D9] dark:lg:border-[#203A4B] lg:ps-8 space-y-3.5 text-sm">
+              <h3 class="text-base font-bold text-[#0F2A4A] dark:text-[#F1F6FA]" data-i18n="cta.supportTitle">Household Support Desk</h3>
+              <p class="flex items-center gap-2.5 text-[#2B3644] dark:text-[#CBD8E4]">
+                <svg class="w-4 h-4 text-[#1E7A3E] dark:text-[#4ADE80] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>support@sahulat.pk</span>
+              </p>
+              <p class="flex items-center gap-2.5 text-[#2B3644] dark:text-[#CBD8E4] tabular-nums">
+                <svg class="w-4 h-4 text-[#1D5FA8] dark:text-[#6EB1F7] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span dir="ltr">+92 21 111-724-852</span>
+              </p>
+              <p class="flex items-center gap-2.5 text-[#2B3644] dark:text-[#CBD8E4]">
+                <svg class="w-4 h-4 text-[#1E7A3E] dark:text-[#4ADE80] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span data-i18n="cta.hoursVal">Human Support 9:00 AM – 9:00 PM · AI 24/7</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="bg-[#0F2A4A] dark:bg-[#071018] text-white py-14 border-t border-transparent dark:border-[#203A4B]">
+      <div class="sahulat-container">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+          <div class="lg:col-span-4 space-y-3">
+            <a href="index.html" class="inline-flex items-center gap-2.5 text-xl text-white">
+              <svg width="32" height="22" viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="#2E9B4F" />
+                <circle cx="24" cy="12" r="10" fill="#1D5FA8" fill-opacity="0.92" />
+              </svg>
+              <span class="brand-wordmark" data-i18n="brand.name">Sahulat</span>
+            </a>
+            <p class="text-sm text-white/80 leading-relaxed max-w-sm" data-i18n="footer.desc">
+              One app for everyday Karachi household services — home repairs, healthcare, utility
+              bills, and tutoring.
+            </p>
+            <p class="text-xs text-white/65 pt-1" data-i18n="footer.payments">
+              Accepted: Raast · JazzCash · Easypaisa · Card · Cash
+            </p>
+          </div>
+
+          <div class="lg:col-span-2">
+            <h3 class="text-sm font-semibold text-white mb-3.5" data-i18n="footer.catTitle">Services</h3>
+            <ul class="space-y-2.5 text-sm text-white/80">
+              <li><a href="providers.html?category=home-services" class="hover:text-white transition-colors" data-i18n="cat.home">Home Services</a></li>
+              <li><a href="providers.html?category=health" class="hover:text-white transition-colors" data-i18n="cat.health">Health</a></li>
+              <li><a href="providers.html?category=bills-topups" class="hover:text-white transition-colors" data-i18n="cat.bills">Bills &amp; Top-ups</a></li>
+              <li><a href="providers.html?category=education" class="hover:text-white transition-colors" data-i18n="cat.education">Education</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-3">
+            <h3 class="text-sm font-semibold text-white mb-3.5" data-i18n="footer.navTitle">Platform</h3>
+            <ul class="space-y-2.5 text-sm text-white/80">
+              <li><a href="index.html" class="hover:text-white transition-colors" data-i18n="nav.home">Home</a></li>
+              <li><a href="providers.html" class="hover:text-white transition-colors" data-i18n="nav.explore">Explore Services</a></li>
+              <li><a href="provider-profile.html?id=P0052" class="hover:text-white transition-colors" data-i18n="footer.navProfile">Featured Specialist</a></li>
+              <li><a href="booking.html" class="hover:text-white transition-colors" data-i18n="nav.bookCta">Book a Service</a></li>
+              <li><a href="my-bookings.html" class="hover:text-white transition-colors" data-i18n="nav.bookings">My Bookings</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-3">
+            <h3 class="text-sm font-semibold text-white mb-3.5" data-i18n="footer.citiesTitle">Karachi Support</h3>
+            <div class="text-sm text-white/80 leading-relaxed space-y-2">
+              <p data-i18n="footer.citiesBody">12 Karachi Areas · 17 Services</p>
+              <p data-i18n="footer.hours">Human Support: 9:00 AM – 9:00 PM</p>
+              <p class="tabular-nums" dir="ltr">+92 21 111-724-852</p>
+              <p>support@sahulat.pk</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/70">
+          <p data-i18n="footer.copy">© 2026 Sahulat. All rights reserved.</p>
+          <p data-i18n="footer.built">One App for Everyday Services · Karachi</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
